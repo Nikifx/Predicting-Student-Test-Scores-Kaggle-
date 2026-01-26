@@ -1,11 +1,25 @@
-# Predict students' test scores — Kaggle solution
+# Student Test Scores — Baseline (CatBoost + Tabular NN)
 
-Репозиторий содержит решение для соревнования «Predict students' test scores»:
-- Две модели: **CatBoost** и **PyTorch MLP (tabular with embeddings)**.
-- Генерация трёх файлов: `submission_catboost.csv`, `submission_nn.csv`, `submission_blend.csv`.
+This repository contains a reproducible baseline for predicting students' test scores using:
+- **CatBoost** (gradient boosting)  
+- **PyTorch Tabular NN** (embeddings for categorical features + MLP)
 
-## Структура
-- `solution.py` — основной скрипт / адаптированный ноутбук.
-- `notebook.ipynb` — ноутбук с ячейками для запуска в Kaggle.
-- `requirements.txt` — зависимости.
-- `.github/workflows/ci.yml` — CI workflow для smoke-run.
+Quickstart:
+1. Put `train.csv` and `test.csv` into `data/raw/`.
+2. Create virtualenv and install deps:
+   ```bash
+   python -m venv .venv
+   source .venv/bin/activate   # or .venv\Scripts\activate on Windows
+   pip install -r requirements.txt
+   pip install -e .
+   ```
+3. Run:
+   ```bash
+   python scripts/train_all.py --data_dir data/raw --output_dir outputs/run_001
+   ```
+Outputs: OOF metrics, three submission CSVs:
+- submission_catboost.csv
+- submission_nn.csv
+- submission_blend.csv
+
+See `docs/MODELS.md` for model details.
